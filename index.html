@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Моя еда без лишнего</title>
+<meta name="claude:search" content="Приложение для питания без лактозы и глютена на русском языке: список покупок с короткими кнопками по отделам, подбор блюд из отмеченных продуктов, свои рецепты с проверкой состава, дневник еды и самочувствия. Зелёная шапка, светлые кнопки-продукты, пометки «можно», «проверь этикетку» и «нельзя». Также: food diary, recipe builder, lactose-free, gluten-free.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Моя еда">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a13);--ink:light-dark(#13251b,#eaf3ec);--mut:light-dark(#53665a,#a3b8aa);--line:light-dark(#d5dfd8,#2a3d32);--soft:light-dark(#eef6ec,#15281d);--top:light-dark(#14532d,#0f3d22);--go:light-dark(#14532d,#8fdc9f);--goink:light-dark(#fff,#0d1a13);--y:#ffd84d;--no:light-dark(#a80f45,#ff9dbb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.15}h3{font-size:18px;line-height:1.3}
+.w{max-width:1000px;margin:auto;padding-inline:16px}.mut{color:var(--mut);font-size:14px}[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+input,select,textarea{width:100%}input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block}textarea{min-height:110px;resize:vertical}button{cursor:pointer;font-weight:500}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.go{background:var(--go);color:var(--goink);border-color:var(--go)}[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}label{display:block;font-weight:500;font-size:15px}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.b{display:inline-block;font-size:13px;font-weight:600;line-height:1.3;padding:4px 9px;border-radius:7px}
+.b0{background:light-dark(#d5efd5,#1e4a2c);color:light-dark(#0f4524,#c6f3cf)}.b1{background:var(--y);color:#3a2d00}.b2{background:light-dark(#a80f45,#8a123c);color:#fff}
+.form{background:var(--soft);border-radius:16px;padding:18px;display:grid;gap:14px;margin-block:16px}
+main section{padding-block:24px 110px}ul{list-style:none;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--top);color:#fff;overflow:hidden}header .w{position:relative;padding-top:22px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;max-width:9em}header p{margin-top:8px;max-width:28em;padding-right:70px;color:#dcefdc}
+header svg{position:absolute;right:8px;top:8px;width:clamp(110px,25vw,210px)}
+nav{display:flex;gap:4px;margin-top:20px;position:relative}nav button{padding-inline:clamp(8px,2.6vw,16px)!important;white-space:nowrap;background:none;border:0;color:#fff;border-radius:12px 12px 0 0;padding:12px 16px}
+nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+#note{background:var(--y);color:#3a2d00;padding-block:10px}
+</style>
+<header><div class="w">
+<svg viewBox="0 0 210 130" aria-hidden="true"><path d="M150 45C140 15 160 2 176 0c4 18-4 36-18 46z" fill="#7cc576"/><path d="M146 46C126 26 108 24 98 30c8 16 26 24 44 22z" fill="#58a857"/><path d="M108 82c0-26 20-40 44-40s42 16 42 40c0 28-26 42-40 46-18-4-46-18-46-46z" fill="#b3124a"/><path d="M152 42c24 0 42 16 42 40 0 28-26 42-40 46 14-18 24-54-2-86z" fill="#86093a"/><path d="M8 96c8-26 34-38 58-28l14-4-4 14c2 24-20 42-44 36l-18 6z" fill="#ffd84d"/><path d="M76 78c2 24-20 42-44 36l-18 6 2-8c30 4 50-10 60-34z" fill="#e3b41f"/></svg>
+<h1>Моя еда без лишнего</h1><p>Отметь продукты и узнай, что из них приготовить. Без лактозы и глютена.</p>
+<nav aria-label="Разделы"><button data-tab="products">Покупки</button><button data-tab="recipes">Что приготовить</button><button data-tab="diary">Дневник</button></nav>
+</div></header>
+<div id="note" hidden><div class="w"></div></div>
+<main class="w">
+
+<style>
+#cats{display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:4px 16px 8px;scrollbar-width:none}#cats button{flex:none;border-radius:22px}
+#plist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#plist button{padding:7px 12px;background:var(--soft);border-color:transparent;text-align:start}#plist [aria-pressed=true]{background:var(--go)}
+.dot::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--y);box-shadow:0 0 0 1px #3a2d00;margin-left:7px}.nope{text-decoration:line-through;color:var(--no)}
+#cart{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:26px}#cart li{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-top:1px solid var(--line)}#cart li button{border:0;background:none;padding:8px 0}
+#cart .tick{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;text-align:start;align-items:start}#cart .tick i{width:24px;height:24px;border:2px solid var(--go);border-radius:7px;font:700 15px/20px sans-serif;text-align:center;color:transparent}
+#cart [aria-checked=true] i{background:var(--go);color:var(--goink)}#cart [aria-checked=true] b{text-decoration:line-through;font-weight:400}#cart b{font-weight:600}#cart .mut{display:block;font-weight:400}
+#tray{position:fixed;inset:auto 0 0;background:var(--top);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:2}#tray button{width:100%;background:var(--y);color:#3a2d00;border:0;font-weight:600}
+.link{border:0;background:none;padding-inline:0;text-decoration:underline;text-underline-offset:3px}
+</style>
+<section id="products">
+<h2>Что купить?</h2>
+<input id="q" type="search" placeholder="Найти продукт" aria-label="Найти продукт" style="margin-top:12px">
+<div id="cats" aria-label="Отделы"></div><div id="plist"></div>
+<p class="mut" style="margin-top:10px"><span class="dot"></span>&ensp;проверь этикетку</p>
+<div class="row" style="gap:0 20px"><button class="link" data-act="newp">Добавить свой продукт</button><button class="link" data-act="bad" id="badb"></button></div>
+<form id="pform" class="form" hidden><h3 id="pft">Свой продукт</h3>
+<div class="two"><label>Название<input id="pn" required maxlength="80"></label><label>Категория<select id="pc"></select></label>
+<label>Лактоза<select id="pl"><option value="1">Не знаю, проверить</option><option value="0">Нет</option><option value="2">Есть</option></select></label>
+<label>Глютен<select id="pg"><option value="1">Не знаю, проверить</option><option value="0">Нет</option><option value="2">Есть</option></select></label></div>
+<label>Заметка: марка, магазин, состав<input id="pt" maxlength="200"></label>
+<div class="row"><button class="go">Сохранить</button><button type="button" data-act="closep">Отмена</button></div></form>
+<div id="cart"></div>
+</section>
+
+<style>
+.ing{display:grid;grid-template-columns:minmax(0,1fr) 78px 84px 44px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.ing input,.ing select{padding:8px}.ing .x{padding:0}
+.ing .full{grid-column:1/-1}@media(max-width:520px){.ing>div:first-child{grid-column:1/-1}.ing{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.r{padding:18px 0;border-bottom:1px solid var(--line)}.r summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;min-height:44px}
+.r ul{list-style:disc;padding-left:20px;margin:8px 0}.r .st{white-space:pre-line;max-width:65ch;margin-bottom:12px}#rlist,#ready{margin-bottom:28px}
+</style>
+<section id="recipes" hidden>
+<h2>Из твоих продуктов</h2><div id="match" style="margin-bottom:28px"></div>
+<div class="row" style="justify-content:space-between"><h2>Мои рецепты</h2><div class="row"><button data-act="newc" id="newc">Собрать из списка</button><button class="go" data-act="newr">Новый рецепт</button></div></div>
+<form id="rform" class="form" hidden><h3 id="rft">Новый рецепт</h3>
+<div class="two"><label>Название<input id="rn" required maxlength="100"></label><label>Порций<input id="rp" type="number" min="1" max="50"></label></div>
+<div><label for="ri">Продукты</label><input id="ri" autocomplete="off" placeholder="Начни вводить: рис, курица…"><div id="rsug" class="sug"></div><div id="rings"></div></div>
+<div id="verdict" aria-live="polite"></div>
+<label>Как готовить<textarea id="rs" maxlength="4000"></textarea></label>
+<div class="row"><button class="go">Сохранить рецепт</button><button type="button" data-act="closer">Отмена</button></div></form>
+<div id="rlist"></div>
+<details><summary style="cursor:pointer;min-height:44px"><h2 style="display:inline">Все идеи</h2> <span class="mut" id="rcount"></span></summary><div id="ready"></div></details>
+</section>
+
+<style>
+.e{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--no)}.an{padding:10px 0}
+#dlist{margin-bottom:32px}@media(max-width:520px){.e{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="diary" hidden>
+<h2>Дневник</h2>
+<form id="dform" class="form"><h3 id="dft">Что съел?</h3>
+<div><input id="di" autocomplete="off" placeholder="Продукт или рецепт" aria-label="Продукт или рецепт"><div id="dsug" class="sug"></div><div id="dfoods" class="row" style="margin-top:10px"></div></div>
+<div><b>Самочувствие после еды</b><div id="feel" class="row" style="margin-top:6px"></div></div>
+<div><b>Что беспокоило</b><div id="symp" class="row" style="margin-top:6px"></div></div>
+<div class="two"><label>Когда ел (пусто: сейчас)<input id="dw" type="datetime-local"></label><label>Заметка<input id="dt" maxlength="500"></label></div>
+<div class="row"><button class="go">Записать</button><button type="button" data-act="closed" id="dcancel" hidden>Отмена</button></div></form>
+<div class="row" style="justify-content:space-between"><h2>Записи</h2><button data-act="copy" id="copy">Скопировать для врача</button></div>
+<div id="dlist"></div>
+<h2>После чего бывает плохо</h2><p class="mut" style="margin:6px 0 10px">Доля записей с плохим самочувствием. Это подсказка, а не диагноз: причиной могла быть и другая еда в тот же день. Не исключай надолго целые группы продуктов без врача.</p><div id="an"></div>
+</section>
+</main>
+<div id="tray" hidden><div class="w"><button data-act="cook" id="cook"></button></div></div>
+<style>#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;z-index:3;width:max-content;max-width:92vw;display:flex;gap:12px;align-items:center}#toast button{color:var(--ink)}</style>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CATS=['Овощи и зелень','Фрукты и ягоды','Крупы и мука','Мясо, рыба, яйца','Молочное и замены','Хлеб и сладкое','Бобовые и орехи','Соусы и масла','Напитки','Другое'];
+// id, название, категория, лактоза, глютен (0 нет, 1 проверить, 2 есть), заметка, замены
+const BASE=[
+['potato','Картофель',0,0,0],['carrot','Морковь',0,0,0],['onion','Лук репчатый',0,0,0],['garlic','Чеснок',0,0,0],['tomato','Помидоры',0,0,0],['cucumber','Огурцы',0,0,0],['cabbage','Капуста',0,0,0],['beet','Свёкла',0,0,0],['zucchini','Кабачок',0,0,0],['pumpkin','Тыква',0,0,0],['pepper','Перец сладкий',0,0,0],['broccoli','Брокколи',0,0,0],['mushroom','Шампиньоны',0,0,0],['greens','Укроп и петрушка',0,0,0],
+['apple','Яблоки',1,0,0],['banana','Бананы',1,0,0],['orange','Апельсины',1,0,0],['lemon','Лимон',1,0,0],['berries','Ягоды',1,0,0,'Свежие или замороженные без добавок.'],['pear','Груши',1,0,0],['dried','Сухофрукты',1,0,1,'Иногда обваливают в муке, чтобы не слипались.'],
+['rice','Рис',2,0,0],['buck','Гречка',2,0,1,'Сама без глютена, но часто содержит примесь пшеницы или ячменя.'],['millet','Пшено',2,0,1,'Само без глютена, возможна примесь других зёрен.'],['corngrits','Кукурузная крупа',2,0,1,'Возможна примесь при помоле.'],['oats','Овсяные хлопья',2,0,1,'Только с пометкой «без глютена». Даже такой овёс подходит не всем.',['buck','rice']],['ricefl','Рисовая мука',2,0,1,'Ищи пометку «без глютена».'],['cornst','Крахмал кукурузный',2,0,1,'Проверь следы глютена.'],['gfmix','Мука универсальная без глютена',2,1,0,'В смесь иногда добавляют сухое молоко.'],['gfpasta','Макароны без глютена',2,0,0],['wheatfl','Мука пшеничная',2,0,2,'',['gfmix','ricefl']],['pasta','Макароны обычные',2,0,2,'',['gfpasta']],['semolina','Манка',2,0,2,'Это пшеница.',['corngrits','ricefl']],['pearl','Перловка',2,0,2,'Это ячмень.',['rice','buck']],
+['chicken','Курица',3,0,0,'Без маринада.'],['turkey','Индейка',3,0,0,'Без маринада.'],['beef','Говядина',3,0,0],['pork','Свинина',3,0,0],['mince','Фарш магазинный',3,1,1,'Бывает с хлебом, сухарями или молочным белком.',['beef','turkey']],['fish','Рыба белая',3,0,0,'Без панировки.'],['salmon','Лосось',3,0,0],['tuna','Тунец в собственном соку',3,0,0],['shrimp','Креветки',3,0,0,'Без соуса.'],['egg','Яйца',3,0,0],['sausage','Колбаса и сосиски',3,1,1,'Часто добавляют молоко и крахмал.',['chicken','turkey']],['crab','Крабовые палочки',3,1,1,'Часто содержат пшеничный крахмал.',['shrimp']],['breaded','Наггетсы, рыба в панировке',3,1,2,'Панировка обычно пшеничная.',['chicken','fish']],
+['milk','Молоко коровье',4,2,0,'',['lfmilk','cocomilk']],['kefir','Кефир',4,2,0,'Лактозы меньше, чем в молоке, но она есть.',['lfkefir']],['yogurt','Йогурт обычный',4,2,1,'Добавки бывают с глютеном.',['lfyog']],['cottage','Творог обычный',4,2,0,'Безлактозный творог в каталогах трёх магазинов не нашёлся.',['lfyog']],['cream','Сливки',4,2,0,'',['lfmilk']],['sour','Сметана',4,2,0,'',['lfyog']],['softch','Сыр мягкий и плавленый',4,2,1,'',['lfch']],['hardch','Сыр выдержанный',4,1,0,'Обычно лактозы почти нет. Ищи пометку и пробуй понемногу.',['lfch']],['lfch','Сыр безлактозный',4,0,0],['butter','Масло сливочное',4,1,0,'Лактозы мало, но она есть.',['oil']],['condensed','Сгущёнка',4,2,0,'',['honey']],['lfmilk','Молоко безлактозное',4,0,0,'Молочный белок остаётся: при аллергии на молоко не подходит.'],['lfkefir','Кефир безлактозный',4,0,0],['lfyog','Йогурт безлактозный',4,0,1,'Проверь добавки на глютен.'],['oatmilk','Напиток овсяный',4,0,1,'Только с пометкой «без глютена».',['cocomilk','lfmilk']],['cocomilk','Напиток кокосовый',4,0,1,'Смотри основу: бывает рисовая, а бывает ячменная, такая не подходит.',['lfmilk']],['almmilk','Напиток миндальный',4,0,1,'Смотри основу: ячменная не подходит.',['lfmilk']],['soymilk','Напиток соевый',4,0,1,'Проверь добавки.',['lfmilk']],
+['bread','Хлеб пшеничный и ржаной',5,1,2,'',['crisp','gfbread']],['gfbread','Хлеб без глютена',5,1,0,'Бывает на молоке. В обычном магазине бывает редко.'],['crisp','Хлебцы без глютена',5,0,0,'Только с пометкой «без глютена»: обычные бывают из пшеницы и ржи.'],['cookies','Печенье, торты, выпечка',5,2,2,'',['gfcook']],['gfcook','Печенье без глютена',5,1,0,'Часто на сливочном масле или молоке.'],['dumpl','Пельмени и вареники',5,1,2],['flakes','Кукурузные хлопья',5,1,1,'Часто с ячменным солодом.'],['dark','Шоколад горький',5,1,1,'Возможны молоко и следы глютена.'],['milkch','Шоколад молочный',5,2,1,'',['dark']],['ice','Мороженое',5,2,1,'',['berries']],['honey','Мёд',5,0,0],['sugar','Сахар',5,0,0],['chips','Чипсы',5,1,1,'Приправа бывает с молоком и пшеницей.'],
+['lentil','Чечевица',6,0,1,'Иногда попадаются зёрна пшеницы: перебери и промой.'],['beans','Фасоль',6,0,0],['peas','Горох',6,0,0],['walnut','Орехи без добавок',6,0,0],['seeds','Семечки',6,0,0],['peanutb','Арахисовая паста',6,0,1],
+['oil','Масло растительное',7,0,0],['olive','Масло оливковое',7,0,0],['salt','Соль',7,0,0],['spice','Приправы готовые',7,1,1,'Бывают с мукой и сухим молоком. Чистые специи обычно подходят.'],['mayo','Майонез',7,1,1],['ketchup','Кетчуп',7,0,1],['mustard','Горчица',7,0,1,'Иногда с пшеничной мукой.'],['soy','Соевый соус',7,0,2,'Обычно варят с пшеницей.',['salt']],['vinegar','Уксус столовый',7,0,0],['cube','Бульонный кубик',7,1,1],
+['water','Вода',8,0,0],['tea','Чай',8,0,0],['coffee','Кофе чёрный',8,0,0,'Растворимый «3 в 1» содержит молочное.'],['juice','Сок',8,0,0],['kvass','Квас',8,0,2,'Делают на ржаном хлебе или солоде.',['juice']],['beer','Пиво',8,0,2,'Обычно из ячменя.'],['cocoa','Какао готовое, 3 в 1',8,2,1],
+['pills','Таблетки и БАДы',9,1,1,'Лактоза часто служит наполнителем. Спроси врача или аптекаря, сам назначенное не отменяй.']
+].map(([id,n,c,L,G,t,s])=>({id,n,c,L,G,t:t||'',s:s||[]}));
+// товары, найденные в каталогах: П Пятёрочка, М Магнит, Д Дикси
+const SHOP={П:'Пятёрочка',М:'Магнит',Д:'Дикси'},W={
+lfmilk:{П:'Простоквашино, Parmalat Comfort, Братья Чебурашкины',М:'Простоквашино, Parmalat Comfort, Вкуснотеево, Агрокомплекс',Д:'Parmalat'},
+lfkefir:{М:'Агрокомплекс'},lfyog:{М:'Можноко, Актибио',Д:'Viola, Free'},lfch:{М:'Natura сливочный, Unagrande моцарелла'},
+gfpasta:{П:'Garnec',М:'Barilla, Federici'},crisp:{П:'Dr.Korner',М:'Хлебцы-Сибиряки'},
+ricefl:{М:'Garnec'},gfmix:{М:'С.Пудовъ, Garnec'},gfcook:{М:'Nutvill'},oats:{М:'М Образ Жизни, без глютена'},
+oatmilk:{М:'Nemoloko',Д:'Nemoloko'},cocomilk:{М:'Nemoloko, Prolate',Д:'Nemoloko на рисовой основе, Zinus'},almmilk:{Д:'Planto, Zinus'},soymilk:{М:'Nemoloko',Д:'Planto'},
+buck:{Д:'Агро-Альянс, Националь'},rice:{Д:'Агро-Альянс, Зёрнышко к зёрнышку'},chicken:{Д:'Петелинка'},turkey:{Д:'Индилайт, Пава-Пава'},beef:{Д:'Мираторг'},fish:{Д:'минтай Мореслав, треска Borealis'},shrimp:{Д:'Мореслав'},tuna:{Д:'Fortuna'}};
+const I=(id,a,u)=>({id,a,u}),READY=[
+['x1','Гречка с курицей и грибами',3,'buck 200 г;chicken 400 г;mushroom 250 г;onion 1 шт;oil 2 ст. л.;salt','Обжарь лук и грибы, пока не уйдёт вода.|Добавь кусочки птицы, жарь 7 минут.|Всыпь промытую гречку, влей 400 мл горячей воды, посоли.|Туши под крышкой 20 минут. Мясо не должно быть розовым внутри.'],
+['x2','Омлет с помидорами',2,'egg 4 шт;lfmilk 80 мл;tomato 2 шт;oil 1 ст. л.;salt','Взбей яйца с молоком и солью.|Обжарь помидоры 2 минуты.|Залей яйцами, готовь под крышкой на слабом огне 6–8 минут.'],
+['x3','Рисовая каша с бананом',2,'rice 120 г;lfmilk 300 мл;banana 1 шт;water 250 мл;sugar 1 ст. л.','Свари промытый рис в воде почти до готовности.|Влей молоко, вари на слабом огне 10 минут, помешивая.|Добавь банан и сахар.'],
+['x4','Драники',3,'potato 700 г;egg 1 шт;onion 1 шт;ricefl 2 ст. л.;oil 3 ст. л.;salt','Натри картофель и лук, отожми лишний сок.|Добавь яйцо, рисовую муку и соль.|Выкладывай ложкой на горячую сковороду с маслом.|Жарь по 4–5 минут с каждой стороны.'],
+['x5','Рыба с картофелем в духовке',2,'fish 400 г;potato 500 г;carrot 1 шт;oil 2 ст. л.;salt','Разогрей духовку до 200 °C.|Нарежь овощи тонко, смешай с маслом и солью, запекай 25 минут.|Положи сверху рыбу, запекай ещё 15 минут, пока она не станет легко расслаиваться.'],
+['x6','Жареная картошка с грибами',2,'potato 600 г;mushroom 250 г;onion 1 шт;oil 3 ст. л.;salt','Обжарь грибы с луком 10 минут, отложи.|Жарь картофель соломкой 15–20 минут, изредка переворачивая.|Верни грибы, посоли, прогрей 3 минуты.'],
+['x7','Плов с курицей',4,'rice 300 г;chicken 500 г;carrot 2 шт;onion 1 шт;oil 3 ст. л.;salt','Обжарь птицу 8 минут, добавь лук и морковь, жарь ещё 5.|Всыпь промытый рис, посоли, влей 600 мл горячей воды.|Готовь под крышкой на слабом огне 25 минут, не мешая.'],
+['x8','Борщ',5,'beef 500 г;beet 2 шт;cabbage 300 г;potato 3 шт;carrot 1 шт;onion 1 шт;tomato 2 шт;oil 2 ст. л.;salt','Вари мясо 1,5 часа до мягкости.|Обжарь лук, морковь и свёклу, добавь помидоры, туши 10 минут.|Положи в бульон картофель, через 10 минут капусту и зажарку.|Вари ещё 10 минут, посоли.'],
+['x9','Куриный суп с рисом',4,'chicken 400 г;rice 80 г;potato 3 шт;carrot 1 шт;onion 1 шт;salt','Свари птицу в 2 л воды 35 минут, вынь и нарежь.|Положи рис и картофель, вари 10 минут.|Добавь морковь и лук, вари ещё 10 минут.|Верни мясо, посоли.'],
+['x10','Макароны с курицей и помидорами',2,'gfpasta 200 г;chicken 300 г;tomato 3 шт;garlic 2 шт;oil 2 ст. л.;salt','Обжарь кусочки птицы 8–10 минут до готовности.|Добавь помидоры и чеснок, туши 7 минут.|Свари макароны по инструкции и смешай с соусом.'],
+['x11','Макароны с сыром',2,'gfpasta 200 г;lfch 100 г;lfmilk 80 мл;salt','Свари макароны по инструкции, слей воду.|Влей молоко, добавь тёртый сыр.|Мешай на слабом огне, пока сыр не расплавится.'],
+['x12','Макароны с тунцом',2,'gfpasta 200 г;tuna 1 шт;tomato 2 шт;oil 1 ст. л.;salt','Туши нарезанные помидоры в масле 5 минут.|Добавь тунец без сока, прогрей 2 минуты.|Смешай со сваренными макаронами.'],
+['x13','Тушёная капуста с мясом',4,'cabbage 800 г;pork 400 г;carrot 1 шт;onion 1 шт;oil 2 ст. л.;salt','Обжарь мясо 10 минут, добавь лук и морковь.|Положи капусту, влей 100 мл воды, посоли.|Туши под крышкой 50 минут до мягкости мяса.'],
+['x14','Картофельное пюре',3,'potato 800 г;lfmilk 150 мл;oil 1 ст. л.;salt','Свари картофель 20 минут, слей воду.|Разомни, влей тёплое молоко и масло, посоли.'],
+['x15','Салат с тунцом и яйцом',2,'tuna 1 шт;egg 2 шт;cucumber 1 шт;tomato 1 шт;oil 1 ст. л.;salt','Свари яйца вкрутую 9 минут.|Нарежь овощи и яйца, добавь тунец.|Заправь маслом, посоли.'],
+['x16','Овощной салат',2,'tomato 2 шт;cucumber 2 шт;greens;oil 1 ст. л.;salt','Нарежь овощи и зелень.|Заправь маслом, посоли перед подачей.'],
+['x17','Овощное рагу',3,'zucchini 1 шт;pepper 1 шт;tomato 2 шт;carrot 1 шт;onion 1 шт;oil 2 ст. л.;salt','Обжарь лук и морковь 5 минут.|Добавь перец и кабачок, жарь ещё 5.|Положи помидоры, посоли, туши 15 минут.'],
+['x18','Яичница с хлебцами',1,'egg 2 шт;crisp 2 шт;tomato 1 шт;oil 1 ст. л.;salt','Пожарь яйца 4–5 минут, посоли.|Подай с хлебцами и помидором.'],
+['x19','Йогурт с фруктами',1,'lfyog 180 г;banana 1 шт;apple 1 шт','Нарежь фрукты.|Залей йогуртом.'],
+['x20','Банановые оладьи',2,'banana 2 шт;egg 2 шт;ricefl 3 ст. л.;oil 1 ст. л.','Разомни бананы, смешай с яйцами и мукой.|Жарь маленькие оладьи по 2–3 минуты с каждой стороны.'],
+['x21','Рис с креветками и овощами',2,'rice 150 г;shrimp 300 г;pepper 1 шт;carrot 1 шт;garlic 1 шт;oil 2 ст. л.;salt','Свари рис.|Обжарь перец и морковь 5 минут.|Добавь размороженные креветки и чеснок, жарь 4 минуты, пока креветки не станут плотными.|Смешай с рисом.'],
+['x22','Гречка с яйцом и луком',2,'buck 180 г;egg 2 шт;onion 1 шт;oil 2 ст. л.;salt','Свари гречку в 360 мл воды 15–20 минут.|Обжарь лук до золотистого цвета.|Свари яйца вкрутую, нарежь и смешай всё вместе.'],
+['x23','Мясо с картошкой',4,'pork 500 г;potato 800 г;onion 1 шт;carrot 1 шт;oil 2 ст. л.;salt','Обжарь мясо с луком и морковью 10 минут.|Залей водой, туши 40 минут.|Добавь картофель и соль, туши ещё 25 минут до мягкости.'],
+['x24','Тыквенная каша с рисом',3,'pumpkin 400 г;rice 100 г;lfmilk 300 мл;water 200 мл;sugar 1 ст. л.','Туши тыкву кубиками в воде 15 минут.|Добавь промытый рис и молоко.|Вари на слабом огне 25 минут, помешивая.'],
+['x25','Чечевичный суп',4,'lentil 200 г;potato 2 шт;carrot 1 шт;onion 1 шт;oil 1 ст. л.;salt','Перебери и промой чечевицу.|Обжарь лук и морковь 5 минут.|Залей 1,5 л воды, добавь чечевицу и картофель, вари 30 минут.|Посоли.'],
+['x26','Рыбный суп',4,'fish 400 г;potato 4 шт;carrot 1 шт;onion 1 шт;greens;salt','Вари картофель, морковь и лук в 1,5 л воды 15 минут.|Положи рыбу кусками, вари 10 минут, пока не станет расслаиваться.|Посоли, добавь зелень.'],
+['x27','Запечённая курица с картошкой',4,'chicken 800 г;potato 800 г;garlic 3 шт;oil 2 ст. л.;salt','Разогрей духовку до 200 °C.|Смешай всё с маслом, солью и чесноком.|Запекай 50–60 минут: сок из птицы должен быть прозрачным.'],
+['x28','Салат из капусты с морковью',3,'cabbage 400 г;carrot 1 шт;apple 1 шт;oil 1 ст. л.;salt','Нашинкуй капусту, помни с солью.|Добавь тёртые морковь и яблоко.|Заправь маслом.']
+].map(([id,n,p,g,t])=>({id,n,p,s:t.replaceAll('|','\n'),ing:g.split(';').map(x=>{const m=x.match(/^(\w+) ?(\S*) ?(.*)$/);return I(m[1],m[2],m[3])})}));
+// это считаем, что есть дома; взаимозаменяемые продукты
+const HOME=['oil','olive','salt','sugar','water'],ALT=[['chicken','turkey'],['beef','pork'],['fish','salmon'],['lfmilk','oatmilk','almmilk','cocomilk','soymilk']];
+const POP='potato carrot onion tomato cucumber cabbage mushroom banana apple rice buck gfpasta chicken beef fish egg lfmilk lfyog lfch crisp'.split(' ');
+const FEEL=['Хорошо','Нормально','Не очень','Плохо'],SYM=['Вздутие','Боль в животе','Диарея','Тошнота','Изжога','Усталость','Сыпь'],UNITS=['г','мл','шт','ст. л.','ч. л.','стакан',''];
+const D={products:[],recipes:[],diary:[],cart:[]},newD=()=>({foods:[],f:null,sy:[],w:'',t:''});
+let S={tab:'products',v:2,q:'',cat:'pop',bad:false,pd:null,rd:null,dd:newD()};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const all=()=>[...D.products,...BASE],P=id=>all().find(p=>p.id===id);
+const lvl=p=>Math.max(p.L,p.G);
+// ингредиент: берём актуальный продукт, если его удалили, то сохранённую копию
+const ip=i=>P(i.id)||{id:i.id,n:i.n||'Удалённый продукт',L:i.L??1,G:i.G??1,s:[],t:''};
+const verdict=ing=>{if(!ing.length)return null;const x=ing.map(ip),v=Math.max(...x.map(lvl)),names=x.filter(p=>lvl(p)===v).map(p=>p.n).join(', ');return{v,names}};
+const vb=ing=>{const r=verdict(ing);return r?`<span class="b b${r.v}">${['Подходит','Проверь этикетки','Тебе не подходит'][r.v]}</span>`:''};
+let tt;function toast(m,undo){const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Вернуть';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:3500)}
+function note(m){$('note').hidden=!m;$('note').firstElementChild.textContent=m||''}
+
+// хранение: личные записи, по одному документу на элемент
+let db=null,root='';
+const conn=(async()=>{try{const[d,u]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);const id=d&&u&&await u.id();if(!id)return false;db=d;root='data/users/'+id+'/lists/';return true}catch{return false}})();
+const slow=setTimeout(()=>note('Загружаю твои записи…'),3000);
+conn.then(ok=>{clearTimeout(slow);if(!ok){try{const o=JSON.parse(localStorage.getItem('moya-eda')||'{}');for(const k in D)D[k]=[...D[k],...(o[k]||[]).filter(x=>!D[k].some(y=>y.id===x.id))];for(const k in D)render(k);keep();note('Записи хранятся только в этом браузере на этом устройстве.')}catch{note('Браузер не даёт сохранять записи.')}return}note('');
+ for(const k in D)db.collection(root+k).onSnapshot(s=>{D[k]=s.docs.map(d=>({...d.data(),id:d.id}));render(k)},()=>note('Не удалось загрузить записи. Проверь интернет и открой страницу заново.'))});
+const keep=()=>localStorage.setItem('moya-eda',JSON.stringify(D));
+const local=(k,o,del)=>{D[k]=D[k].filter(x=>x.id!==o.id);if(!del)D[k]=[o,...D[k]];render(k)};
+async function save(k,o,del){const old=D[k].find(x=>x.id===o.id);local(k,o,del);if(!await conn){try{keep();return true}catch{old?local(k,old):local(k,o,true);toast('Браузер не дал сохранить');return false}}
+ try{const r=db.doc(root+k+'/'+o.id);if(del)await r.delete();else{const{id,...v}=o;await r.set(JSON.parse(JSON.stringify(v)))}return true}
+ catch{old?local(k,old):local(k,o,true);toast(del?'Не удалось удалить':'Не удалось сохранить, попробуй ещё раз');return false}}
+const drop=async(k,o)=>{if(await save(k,o,true))toast('Удалено',()=>save(k,o))};
+
+const cart=()=>[...D.cart].sort((a,b)=>a.w-b.w),inC=id=>D.cart.some(x=>x.id===id);
+const chip=p=>`<button data-act="cart" data-id="${esc(p.id)}" aria-pressed="${inC(p.id)}" class="${['','dot','nope'][lvl(p)]}">${esc(p.n)}</button>`;
+function rProducts(){const q=S.q.trim().toLowerCase().replace(/ё/g,'е');
+ const cs=[['pop','Частое'],...CATS.map((c,i)=>[String(i),c]),...(D.products.length?[['my','Мои']]:[])];if(!cs.some(c=>c[0]===S.cat))S.cat='pop';
+ const sx=$('cats').scrollLeft;$('cats').hidden=!!q;$('cats').innerHTML=cs.map(([i,c])=>`<button data-act="cat" data-id="${i}" aria-pressed="${S.cat===i}">${c}</button>`).join('');$('cats').scrollLeft=sx;
+ let l=q?all().filter(p=>p.n.toLowerCase().replace(/ё/g,'е').includes(q)):S.cat==='pop'?POP.map(P):S.cat==='my'?[...D.products]:all().filter(p=>String(p.c)===S.cat);
+ const h=l.filter(p=>lvl(p)===2&&!D.products.includes(p)).length;if(!S.bad)l=l.filter(p=>lvl(p)<2||D.products.includes(p));if(S.cat!=='pop'||q)l.sort((a,b)=>lvl(a)-lvl(b)||a.n.localeCompare(b.n,'ru'));
+ $('plist').innerHTML=l.map(chip).join('')||`<p>${h?'Это тебе не подходит: есть лактоза или глютен.':'Ничего не нашлось. Можно добавить свой продукт.'}</p>`;
+ $('badb').hidden=!h&&!S.bad;$('badb').textContent=S.bad?'Скрыть неподходящие':`Показать неподходящие: ${h}`;rCart()}
+const hint=p=>[[p.L===2&&'есть лактоза',p.G===2&&'есть глютен',p.L===1&&'проверь лактозу',p.G===1&&'проверь глютен'].filter(Boolean).join(', '),...Object.entries(W[p.id]||{}).map(([k,v])=>`${SHOP[k]}: ${v}`)].filter(Boolean).map(esc).join('<br>');
+function rCart(){const c=cart();$('cart').innerHTML=c.length?`<div class="row" style="justify-content:space-between"><h3>Мой список: ${c.length}</h3><button class="link" data-act="clear">Очистить</button></div><ul>${c.map(x=>{const p=P(x.id)||{n:x.n||'Продукт',L:1,G:1,id:x.id},m=D.products.includes(p);return`<li><button class="tick" role="checkbox" aria-checked="${!!x.b}" data-act="buy" data-id="${esc(x.id)}"><i>✓</i><span><b>${esc(p.n)}</b><span class="mut">${hint(p)}</span></span></button><button data-act="cart" data-id="${esc(x.id)}" aria-label="Убрать: ${esc(p.n)}">✕</button>${m?`<span class="row" style="grid-column:1/-1;padding-left:36px;gap:0 20px"><button class="link" data-act="editp" data-id="${esc(p.id)}">Изменить</button><button class="link" data-act="delp" data-id="${esc(p.id)}">Удалить продукт</button></span>`:''}</li>`}).join('')}</ul><p class="mut" style="padding-top:10px">Марки взяты из онлайн-каталогов в декабре 2026 года, в твоём магазине набор может отличаться. Состав сверяй по упаковке.</p>`:'<h3>Мой список пуст</h3><p class="mut">Нажимай на продукты выше, они появятся здесь.</p>';rTray()}
+// подбор: сначала то, на что всё есть, затем где не хватает одного-двух продуктов
+function matches(){return[...D.recipes,...READY].map(o=>{const sw=[],miss=[];let have=0;const ing=o.ing.map(i=>{if(inC(i.id)){have++;return i}const g=ALT.find(a=>a.includes(i.id)),a=g&&g.find(inC);if(a){have++;sw.push(`${ip(i).n} → ${P(a).n}`);return{...i,id:a}}if(!HOME.includes(i.id))miss.push(i);return i});return{r:{...o,ing},sw,miss,have}}).filter(m=>m.have&&m.miss.length<3&&m.have>=m.miss.length&&verdict(m.r.ing).v<2).sort((a,b)=>a.miss.length-b.miss.length||b.have-a.have)}
+function rTray(){const n=D.cart.length;$('tray').hidden=!n||S.tab!=='products';const k=matches().filter(m=>!m.miss.length).length;$('cook').textContent=k?`Что приготовить: готово блюд ${k}`:'Что приготовить из списка'}
+function rMatch(){const m=matches(),a=m.filter(x=>!x.miss.length),b=m.filter(x=>x.miss.length).slice(0,8);
+ const extra=x=>(x.miss.length?`<div class="row" style="margin-bottom:10px"><span>Не хватает: ${esc(x.miss.map(i=>ip(i).n).join(', '))}</span><button data-act="need" data-id="${esc(x.miss.map(i=>i.id).join(' '))}">В список</button></div>`:'')+(x.sw.length?`<p class="mut">Замена: ${esc(x.sw.join(', '))}</p>`:'');
+ const g=(t,l)=>l.length?`<h3 style="margin-top:16px">${t}</h3>`+l.map(x=>card(x.r,D.recipes.some(r=>r.id===x.r.id),extra(x))).join(''):'';
+ $('newc').hidden=!D.cart.length;
+ $('match').innerHTML=!D.cart.length?'<p style="margin:8px 0 12px">Отметь продукты в «Покупках», и здесь появятся блюда из них.</p><button class="go" data-tab="products">Отметить продукты</button>':`<p class="mut" style="margin-top:4px">Масло, соль, сахар и воду считаю, что есть дома.</p>`+(g('Всё есть, можно готовить',a)+g('Не хватает чуть-чуть',b)||'<p style="margin-top:10px">Пока не складывается. Добавь ещё пару продуктов, например картофель, яйца или рис.</p>')}
+function rPform(){const d=S.pd;$('pform').hidden=!d;if(!d)return;$('pft').textContent=d.id?'Изменить продукт':'Свой продукт';for(const[i,k]of[['pn','n'],['pc','c'],['pl','L'],['pg','G'],['pt','t']])$(i).value=d[k]}
+const line=i=>`${esc(ip(i).n)}${i.a!==''&&i.a!=null?` — ${esc(i.a)} ${esc(i.u)}`:''}`;
+const card=(r,mine,ex='')=>`<details class="r"><summary><h3>${esc(r.n)}</h3>${vb(r.ing)}</summary>${ex}<p class="mut">Порций: ${esc(r.p)}</p><ul>${r.ing.map(i=>`<li>${line(i)}${lvl(ip(i))?` <span class="mut">(${lvl(ip(i))===1?'проверь этикетку':'не подходит'})</span>`:''}</li>`).join('')}</ul><p class="st">${esc(r.s)}</p><div class="row"><button data-act="eat" data-id="${esc(r.id)}">Съел, в дневник</button>${mine?`<button data-act="editr" data-id="${esc(r.id)}">Изменить</button><button data-act="delr" data-id="${esc(r.id)}">Удалить</button>`:`<button data-act="copyr" data-id="${esc(r.id)}">Скопировать к себе</button>`}</div></details>`;
+function rRecipes(){rMatch();$('rcount').textContent=READY.length;const op=[...document.querySelectorAll('.r[open] [data-act=eat]')].map(b=>b.dataset.id);
+ $('rlist').innerHTML=D.recipes.map(r=>card(r,1)).join('')||'<p class="r">Здесь будут твои рецепты. Нажми «Новый рецепт» или выбери продукты в первом разделе.</p>';$('ready').innerHTML=READY.map(r=>card(r)).join('');
+ document.querySelectorAll('.r [data-act=eat]').forEach(b=>{if(op.includes(b.dataset.id))b.closest('.r').open=true})}
+function rRform(){const d=S.rd;$('rform').hidden=!d;if(!d)return;$('rft').textContent=d.id?'Изменить рецепт':'Новый рецепт';$('rn').value=d.n;$('rp').value=d.p;$('rs').value=d.s;rIngs()}
+function rIngs(){const d=S.rd;if(!d)return;$('rings').innerHTML=d.ing.map((i,x)=>{const p=ip(i),v=lvl(p),subs=v?(p.s||[]).map(P).filter(q=>q&&lvl(q)<v):[];
+ return`<div class="ing"><div>${esc(p.n)} ${v?`<span class="b b${v}">${v===1?'проверь этикетку':[p.L===2&&'лактоза',p.G===2&&'глютен'].filter(Boolean).join(' и ')}</span>`:''}</div><input id="ia${x}" data-x="${x}" data-k="a" inputmode="decimal" value="${esc(i.a)}" aria-label="Количество: ${esc(p.n)}" placeholder="Сколько"><select id="iu${x}" data-x="${x}" data-k="u" aria-label="Единица: ${esc(p.n)}">${UNITS.map(u=>`<option value="${u}"${u===i.u?' selected':''}>${u||'по вкусу'}</option>`).join('')}</select><button type="button" class="x" data-act="ingx" data-x="${x}" aria-label="Убрать: ${esc(p.n)}">✕</button>${subs.length?`<div class="full row"><span class="mut">Заменить на:</span>${subs.map(q=>`<button type="button" data-act="swap" data-x="${x}" data-id="${q.id}">${esc(q.n)}${lvl(q)?' (проверь этикетку)':''}</button>`).join('')}</div>`:''}</div>`}).join('');
+ const r=verdict(d.ing);$('verdict').innerHTML=r?`${vb(d.ing)} <span>${r.v?esc(r.names):'Все продукты без лактозы и глютена.'}</span>`:''}
+function sug(inp,box,act,rec){const q=$(inp).value.trim().toLowerCase().replace(/ё/g,'е');if(!q){$(box).innerHTML='';return}
+ const m=[...(rec?[...D.recipes,...READY]:[]),...all()].filter(p=>p.n.toLowerCase().replace(/ё/g,'е').includes(q)).slice(0,7);
+ $(box).innerHTML=m.map(p=>`<button type="button" data-act="${act}" data-id="${esc(p.id)}">${esc(p.n)}</button>`).join('')+(rec?`<button type="button" data-act="${act}" data-free="1">Добавить «${esc($(inp).value.trim())}» как есть</button>`:m.length?'':'<span class="mut">Нет в списке. Добавь продукт в разделе «Продукты».</span>')}
+const when=w=>new Date(w).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const sorted=()=>[...D.diary].sort((a,b)=>b.w-a.w);
+function rDform(){const d=S.dd;$('dft').textContent=d.id?'Изменить запись':'Что съел?';$('dcancel').hidden=!d.id;$('dw').value=d.w;$('dt').value=d.t;rDbits()}
+function rDbits(){const d=S.dd;$('dfoods').innerHTML=d.foods.map((f,x)=>`<button type="button" data-act="foodx" data-x="${x}" aria-label="Убрать: ${esc(f.n)}">${esc(f.n)} ✕</button>`).join('');
+ $('feel').innerHTML=FEEL.map((f,x)=>`<button type="button" data-act="feel" data-x="${x}" aria-pressed="${d.f===x}">${f}</button>`).join('');
+ $('symp').innerHTML=SYM.map(s=>`<button type="button" data-act="sym" data-s="${s}" aria-pressed="${d.sy.includes(s)}">${s}</button>`).join('')}
+function rDiary(){$('copy').hidden=!D.diary.length;
+ $('dlist').innerHTML=sorted().map(e=>`<div class="e"><div><p class="mut">${when(e.w)}</p><h3>${esc(e.foods.map(f=>f.n).join(', '))}</h3><p><span class="b b${[0,0,1,2][e.f]}">${FEEL[e.f]}</span> ${esc(e.sy.join(', '))}</p>${e.t?`<p class="mut">${esc(e.t)}</p>`:''}</div><div class="row"><button data-act="editd" data-id="${esc(e.id)}">Изменить</button><button data-act="deld" data-id="${esc(e.id)}">Удалить</button></div></div>`).join('')||'<p class="e">Пока пусто. Запиши, что съел сегодня и как себя чувствуешь.</p>';
+ const m=new Map();for(const e of D.diary)for(const n of new Set(e.foods.flatMap(f=>f.i?.length?f.i:[f.n]))){const c=m.get(n)||[0,0];c[0]++;if(e.f>1)c[1]++;m.set(n,c)}
+ const a=[...m].filter(([,c])=>c[0]>2&&c[1]).sort((x,y)=>y[1][1]/y[1][0]-x[1][1]/x[1][0]||y[1][0]-x[1][0]).slice(0,12);
+ $('an').innerHTML=a.map(([n,[t,b]])=>`<div class="an">${esc(n)}: плохо ${b} из ${t}<div class="bar"><i style="width:${b/t*100}%"></i></div></div>`).join('')||'<p>Появится, когда один и тот же продукт встретится в трёх записях или больше и хотя бы раз после него будет плохо.</p>'}
+function render(k){if(k==='cart'){rProducts();rRecipes();return}if(k==='products'){rProducts();rIngs()}if(k!=='diary')rRecipes();if(k==='diary')rDiary()}
+function tab(t,push){if(!['products','recipes','diary'].includes(t))t='products';S.tab=t;for(const x of['products','recipes','diary'])$(x).hidden=x!==t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));if(push)location.hash=t;rTray()}
+const food=r=>({n:r.n,i:r.ing?r.ing.map(i=>ip(i).n):[]}),rec=id=>[...D.recipes,...READY].find(r=>r.id===id);
+const newR=ing=>({id:'',n:'',p:2,s:'',ing}),toIng=id=>({id,a:'',u:'г'}),showForm=(f,i)=>{$(f).scrollIntoView({block:'start'});$(i).focus({preventScroll:true})};
+const A={
+ newp(){S.pd={n:S.q,c:/^\d$/.test(S.cat)?+S.cat:9,L:1,G:1,t:''};rPform();showForm('pform','pn')},closep(){S.pd=null;rPform()},
+ editp(b){S.pd={...P(b.id)};rPform();showForm('pform','pn')},delp(b){const c=D.cart.find(x=>x.id===b.id);if(c)save('cart',c,true);drop('products',P(b.id))},
+ cat(b){S.cat=b.id;rProducts();$('cats').querySelector('[aria-pressed=true]').focus()},bad(){S.bad=!S.bad;rProducts()},
+ cart(b){const x=D.cart.find(c=>c.id===b.id),f=b.el.closest('#plist');save('cart',x||{id:b.id,n:P(b.id).n,b:false,w:Date.now()},!!x);if(f)[...$('plist').children].find(e=>e.dataset.id===b.id)?.focus({preventScroll:true})},
+ buy(b){const x=D.cart.find(c=>c.id===b.id);save('cart',{...x,b:!x.b})},
+ clear(){const o=cart();Promise.all(o.map(x=>save('cart',x,true)));toast('Список очищен',()=>o.forEach(x=>save('cart',x)))},
+ need(b){b.id.split(' ').forEach((id,i)=>inC(id)||save('cart',{id,n:P(id)?.n||'',b:false,w:Date.now()+i}));toast('Добавлено в список покупок')},
+ cook(){tab('recipes',1);scrollTo(0,0)},newc(){S.rd=newR(cart().filter(x=>P(x.id)).map(x=>toIng(x.id)));rRform();showForm('rform','rn')},
+ newr(){S.rd??=newR([]);rRform();showForm('rform','rn')},closer(){S.rd=null;rRform()},
+ editr(b){S.rd=JSON.parse(JSON.stringify(rec(b.id)));rRform();showForm('rform','rn')},delr(b){drop('recipes',rec(b.id))},
+ async copyr(b){if(await save('recipes',{...snap(rec(b.id)),id:uid()}))toast('Скопировано в твои рецепты')},
+ eat(b){S.dd.foods.push(food(rec(b.id)));tab('diary',1);rDbits();scrollTo(0,0)},
+ addi(b){if(!S.rd.ing.some(i=>i.id===b.id))S.rd.ing.push(toIng(b.id));$('ri').value='';$('rsug').innerHTML='';rIngs();$('ri').focus()},
+ ingx(b){S.rd.ing.splice(b.x,1);rIngs()},swap(b){S.rd.ing[b.x].id=b.id;rIngs()},
+ addf(b){const v=$('di').value.trim();S.dd.foods.push(b.free?{n:v,i:[]}:food(rec(b.id)||P(b.id)));$('di').value='';$('dsug').innerHTML='';rDbits();$('di').focus()},
+ foodx(b){S.dd.foods.splice(b.x,1);rDbits()},feel(b){S.dd.f=+b.x;rDbits();$('feel').children[b.x].focus()},
+ sym(b){const s=S.dd.sy;s.includes(b.s)?s.splice(s.indexOf(b.s),1):s.push(b.s);rDbits();[...$('symp').children].find(x=>x.dataset.s===b.s).focus()},
+ closed(){S.dd=newD();rDform()},
+ editd(b){const e=JSON.parse(JSON.stringify(D.diary.find(x=>x.id===b.id))),d=new Date(e.w);S.dd={...e,ow:e.w,w:new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};S.dd.w0=S.dd.w;rDform();showForm('dform','di')},
+ deld(b){drop('diary',D.diary.find(x=>x.id===b.id))},
+ async copy(){const t='Дневник питания\n\n'+sorted().map(e=>`${when(e.w)}: ${e.foods.map(f=>f.n+(f.i?.length?` (${f.i.join(', ')})`:'')).join(', ')}. ${FEEL[e.f]}${e.sy.length?': '+e.sy.join(', ').toLowerCase():''}.${e.t?' '+e.t:''}`).join('\n');try{await navigator.clipboard.writeText(t);toast('Скопировано')}catch{toast('Браузер не дал скопировать')}}
+};
+const snap=r=>({...r,ing:r.ing.map(i=>{const p=ip(i);return{id:i.id,a:i.a,u:i.u,n:p.n,L:p.L,G:p.G}})});
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.tab)tab(d.tab,1);else if(d.act)A[d.act]({...d,el:b})});
+const B={q:v=>{S.q=v;rProducts()},pn:v=>S.pd.n=v,pc:v=>S.pd.c=+v,pl:v=>S.pd.L=+v,pg:v=>S.pd.G=+v,pt:v=>S.pd.t=v,rn:v=>S.rd.n=v,rp:v=>S.rd.p=v,rs:v=>S.rd.s=v,dw:v=>S.dd.w=v,dt:v=>S.dd.t=v,ri:()=>sug('ri','rsug','addi'),di:()=>sug('di','dsug','addf',1)};
+addEventListener('input',e=>{const t=e.target;if(t.dataset.k)S.rd.ing[t.dataset.x][t.dataset.k]=t.value;else B[t.id]?.(t.value)});
+for(const[i,s]of[['ri','rsug'],['di','dsug']])$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(s).querySelector('button')?.click()}});
+$('pform').onsubmit=async e=>{e.preventDefault();const d=S.pd;if(!d||!d.n.trim())return;S.pd=null;rPform();const o={id:d.id||uid(),n:d.n.trim(),c:+d.c,L:+d.L,G:+d.G,t:d.t.trim(),s:[]};if(await save('products',o)){if(!d.id)save('cart',{id:o.id,n:o.n,b:false,w:Date.now()});toast('Продукт сохранён и добавлен в список')}else{S.pd=d;rPform()}};
+$('rform').onsubmit=async e=>{e.preventDefault();const d=S.rd;if(!d)return;if(!d.n.trim())return toast('Напиши название');if(!d.ing.length)return toast('Добавь хотя бы один продукт');S.rd=null;rRform();if(await save('recipes',{...snap(d),n:d.n.trim(),p:+d.p||1,id:d.id||uid()}))toast('Рецепт сохранён');else{S.rd=d;rRform()}};
+$('dform').onsubmit=async e=>{e.preventDefault();const d=S.dd;if($('di').value.trim())A.addf({free:1});if(!d.foods.length)return toast('Добавь, что съел');if(d.f===null)return toast('Отметь самочувствие');
+ const w=d.id&&d.w===d.w0?d.ow:d.w?+new Date(d.w):Date.now();S.dd=newD();rDform();if(await save('diary',{id:d.id||uid(),foods:d.foods,f:d.f,sy:d.sy,t:d.t.trim(),w}))toast('Записано');else{S.dd=d;rDform()}};
+addEventListener('hashchange',()=>tab(location.hash.slice(1)));
+const start=s=>{if(s?.v===2)S={...S,...s};const o=CATS.map((c,i)=>`<option value="${i}">${c}</option>`).join('');$('pc').innerHTML=o;$('q').value=S.q;
+ rProducts();rPform();rRecipes();rRform();rDform();rDiary();tab(s?.tab||location.hash.slice(1))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);start(hot?.data);hot?.ready?.(d=>{if(d?.v===2)start(d)});
+}</script></body></html>
