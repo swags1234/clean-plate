@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb45f"/><stop offset="1" stop-color="#0b6a31"/></linearGradient>
+<linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9df"/></linearGradient>
+<linearGradient id="l1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3f26a"/><stop offset="1" stop-color="#8fd13f"/></linearGradient>
+<linearGradient id="l2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9ea5c"/><stop offset="1" stop-color="#6fbf3a"/></linearGradient>
+<radialGradient id="tom" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a55"/><stop offset="1" stop-color="#e0351f"/></radialGradient>
+<radialGradient id="yolk" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffe36b"/><stop offset="1" stop-color="#ffb81f"/></radialGradient>
+<g id="leaf"><path d="M0 0C-52-34-58-112 0-170C58-112 52-34 0 0Z"/><path d="M0-8V-138" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/></g>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<ellipse cx="256" cy="424" rx="118" ry="14" fill="#04401b" opacity=".35"/>
+<use href="#leaf" transform="translate(262 268) rotate(-6) scale(1.08)" fill="url(#l1)"/>
+<use href="#leaf" transform="translate(214 280) rotate(-46) scale(.98)" fill="url(#l2)"/>
+<use href="#leaf" transform="translate(302 280) rotate(42) scale(.98)" fill="url(#l2)"/>
+<g transform="rotate(-10 194 222)"><ellipse cx="194" cy="222" rx="60" ry="66" fill="#fff"/><circle cx="194" cy="228" r="33" fill="url(#yolk)"/></g>
+<circle cx="318" cy="224" r="58" fill="url(#tom)"/><ellipse cx="298" cy="197" rx="15" ry="9" transform="rotate(-34 298 197)" fill="#fff" opacity=".6"/>
+<path d="M98 262H414C414 358 350 416 256 416S98 358 98 262Z" fill="url(#bowl)"/>
+<path d="M98 262H414Q413 280 409 294H103Q99 280 98 262Z" fill="#0b5a2a" opacity=".12"/>
+<rect x="82" y="246" width="348" height="34" rx="17" fill="#fff"/>
+</svg>
