@@ -43,7 +43,15 @@ nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 <nav aria-label="Разделы"><button data-tab="products">Покупки</button><button data-tab="recipes">Рецепты</button><button data-tab="menu">Меню</button><button data-tab="diary">Дневник</button><button data-tab="profile">Профиль</button></nav>
 </div></header>
 <div id="note" hidden><div class="w"></div></div>
-<main class="w">
+<main class="w"><style>
+#warn{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--y);border-radius:12px;padding:14px 16px;margin-top:20px;max-width:75ch}#warn p+p{margin-top:8px}#warn button{margin-top:12px}#warn summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#warn.end{padding-block:4px;margin:0 0 110px}#warn.end[open]{padding-bottom:14px}#warn.end summary::after{content:"+";margin-left:auto;font-size:22px}#warn.end[open] summary::after{content:"−"}#warn.end button{display:none}main:has(#warn.end) section{padding-bottom:28px}
+</style>
+<details id="warn" open><summary>Это не медицинский совет</summary>
+<p>Приложение не заменяет врача. Пометки показывают обычный состав, а производители его меняют, поэтому каждый раз проверяй этикетку.</p>
+<p>При целиакии и аллергии обязательно советуйся с врачом. «Без лактозы» не значит «без молока»: в безлактозном молоке, сыре и йогурте остаётся молочный белок.</p>
+<button type="button" class="go" data-act="warnok">Понятно</button></details>
+
 
 <style>
 #cats{display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:4px 16px 8px;scrollbar-width:none}#cats button{flex:none;border-radius:22px}
@@ -610,6 +618,10 @@ $('bfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
  // записи из копии добавляются к нынешним; при совпадении берём из копии
  const l={};for(const k in D)l[k]=[...b.r[k],...D[k].filter(x=>!b.r[k].some(y=>y.id===x.id))];const old=bput(l);if(old)toast(`Загружено записей: ${b.n}`,()=>bput(old))};
 bshow();navigator.storage?.persist?.().catch(()=>{});
+// предупреждение: сначала вверху, после «Понятно» остаётся свёрнутым внизу каждого раздела
+const wend=()=>{const w=$('warn');w.open=false;w.classList.add('end');document.querySelector('main').append(w)};
+try{if(localStorage.getItem('moya-eda-warn'))wend()}catch{}
+A.warnok=()=>{try{localStorage.setItem('moya-eda-warn','1')}catch{}wend();$(S.tab).querySelector('h2')?.scrollIntoView({block:'nearest'})};
 for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);start(hot?.data);hot?.ready?.(d=>{if(d?.v===2)start(d)});
 }</script></body></html>
