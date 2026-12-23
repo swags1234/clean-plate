@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Моя еда без лишнего</title>
-<meta name="claude:search" content="Приложение для питания без лактозы и глютена на русском языке: список покупок с кнопками по отделам и количеством, подбор блюд из отмеченных продуктов, свои рецепты с проверкой состава, дневник еды и самочувствия. Яркая шапка своего цвета в каждом разделе, цветные кнопки-продукты, рисунки блюд, проверка этикетки по фото и календарь самочувствия, пометки «можно», «проверь этикетку» и «нельзя». Также: food diary, recipe builder, lactose-free, gluten-free.">
+<meta name="claude:search" content="Приложение для питания без лактозы и глютена на русском языке: список покупок с кнопками по отделам и количеством, подбор блюд из отмеченных продуктов, свои рецепты с проверкой состава, дневник еды и самочувствия. Яркая шапка своего цвета в каждом разделе, цветные кнопки-продукты, фотографии блюд, проверка этикетки по фото и календарь самочувствия, пометки «можно», «проверь этикетку» и «нельзя». Также: food diary, recipe builder, lactose-free, gluten-free.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Моя еда">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
@@ -30,19 +30,13 @@ main section{padding-block:24px 110px}ul{list-style:none;margin:0;padding:0}
 <style>
 header{background:var(--top);color:#fff;overflow:hidden;transition:background .25s}header .w{position:relative;padding-top:20px}
 h1{font-size:clamp(28px,6vw,44px);line-height:1.05;max-width:7em}header p{margin-top:8px;max-width:min(26em,56%);font-size:15px;line-height:1.4}
-header svg{position:absolute;right:0;top:0;height:calc(100% - 48px);width:min(46%,420px)}
+header img{position:absolute;right:0;top:0;height:calc(100% - 48px);width:min(52%,560px);object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}@media(max-width:1000px){header img{right:0}}header h1,header p{position:relative;text-shadow:0 1px 6px rgb(0 0 0/.35)}
 nav{display:flex;gap:4px;margin-top:18px;position:relative}nav button{padding-inline:clamp(8px,2.6vw,16px)!important;white-space:nowrap;background:rgb(0 0 0/.2);border:0;color:#fff;border-radius:12px 12px 0 0;padding:12px 16px}
 nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 #note{background:var(--y);color:#3a2d00;padding-block:10px}
 </style>
 <header><div class="w">
-<svg viewBox="0 0 230 150" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
-<clipPath id="disc"><circle cx="160" cy="76" r="74"/></clipPath><g clip-path="url(#disc)"><circle cx="160" cy="76" r="74" fill="#ffd84d"/>
-<path d="M28 128 92 74c10-6 22 6 17 17L50 146c-10 8-28-8-22-18z" fill="#ff8a2a"/><path d="M50 146 109 91c5-11-7-23-17-17l3 9-58 50z" fill="#e36c0c"/><path d="M98 78c-2-20 6-30 14-34 2 10 1 18-2 24 8-7 17-10 26-8-5 12-18 22-34 24z" fill="#3f9a3f"/>
-<path d="M186 58c-3-22 8-36 26-42 3 18-4 34-19 44z" fill="#7cc576"/><path d="M184 60c-18-16-34-18-45-12 9 14 25 20 43 18z" fill="#3f9a3f"/>
-<path d="M142 96c0-26 20-40 44-40s42 16 42 40c0 28-26 42-40 46-18-4-46-18-46-46z" fill="#b3124a"/><path d="M186 56c24 0 42 16 42 40 0 28-26 42-40 46 14-18 24-54-2-86z" fill="#86093a"/><path d="M154 88c2-12 10-19 20-21" stroke="#e65a8a" stroke-width="6" stroke-linecap="round" fill="none"/>
-<circle cx="112" cy="124" r="30" fill="#e5341f"/><path d="M112 94a30 30 0 0 1 0 60c14-14 16-44 0-60z" fill="#b81f10"/><path d="M112 98l-14-8 12 1 3-11 4 11 13-2-13 9z" fill="#2f7f34"/><path d="M90 122c1-8 5-13 11-16" stroke="#ff9a86" stroke-width="5" stroke-linecap="round" fill="none"/></g>
-</svg>
+<img src="photos/x32.jpg" alt="">
 <h1>Моя еда без лишнего</h1><p>Отметь продукты и узнай, что из них приготовить. Без лактозы и глютена.</p>
 <nav aria-label="Разделы"><button data-tab="products">Покупки</button><button data-tab="recipes">Что приготовить</button><button data-tab="diary">Дневник</button></nav>
 </div></header>
@@ -81,7 +75,7 @@ nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 <style>
 .ing{display:grid;grid-template-columns:minmax(0,1fr) 78px 84px 44px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.ing input,.ing select{padding:8px}.ing .x{padding:0}
 .ing .full{grid-column:1/-1}@media(max-width:520px){.ing>div:first-child{grid-column:1/-1}.ing{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}}
-.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.r{border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0 16px;background:var(--bg)}.r[open]{padding-bottom:16px;grid-column:1/-1}.r summary{list-style:none;padding-bottom:12px}.r summary::-webkit-details-marker{display:none}.pic{flex:none;width:calc(100% + 32px);margin:0 -16px;height:170px;object-fit:cover;display:block;background:var(--soft)}.r[open] .pic{height:230px}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:12px;align-items:start}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.r{box-shadow:0 2px 10px rgb(0 0 0/.07);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0 16px;background:var(--bg)}.r[open]{padding-bottom:16px;grid-column:1/-1}.r summary{list-style:none;padding-bottom:12px}.r summary::-webkit-details-marker{display:none}.pic{flex:none;width:calc(100% + 32px);margin:0 -16px;height:200px;object-fit:cover;display:block;background:var(--soft)}.pic.none{height:12px!important;background:var(--go)}.r[open] .pic{height:clamp(240px,38vw,400px)}.r a{color:inherit}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:12px;align-items:start}
 .r summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;min-height:44px}
 .r ul{list-style:disc;padding-left:20px;margin:8px 0}.r h4{margin:14px 0 0;font-size:16px}.r ol{margin:8px 0 14px;padding-left:26px;max-width:65ch}.r ol li{padding:5px 0 5px 4px}.r ol li::marker{font-weight:700;color:var(--go)}.tip{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:14px;max-width:65ch}#rlist,#ready{margin-bottom:28px}
 </style>
@@ -308,38 +302,45 @@ function rMatch(){const m=matches(),a=m.filter(x=>!x.miss.length),b=m.filter(x=>
  $('match').innerHTML=!D.cart.length?'<p style="margin:8px 0 12px">Отметь продукты в «Покупках», и здесь появятся блюда из них.</p><button class="go" data-tab="products">Отметить продукты</button>':`<p class="mut" style="margin-top:4px">Масло, соль, сахар и воду считаю, что есть дома. Порции считаю по количеству в списке, для каждого блюда отдельно; штуки перевожу по среднему весу. Где количество не указано, считаю, что продукта хватает.</p>`+(g('Всё есть, можно готовить',a)+g('Не хватает чуть-чуть',b)||'<p style="margin-top:10px">Пока не складывается. Добавь ещё пару продуктов, например картофель, яйца или рис.</p>')}
 function rPform(){const d=S.pd;$('pform').hidden=!d;if(!d)return;$('pft').textContent=d.id?'Изменить продукт':'Свой продукт';for(const[i,k]of[['pn','n'],['pc','c'],['pl','L'],['pg','G'],['pt','t']])$(i).value=d[k]}
 const line=i=>`${esc(ip(i).n)}${i.a!==''&&i.a!=null?` — ${esc(i.a)} ${esc(i.u)}`:''}`;
-// рисунок блюда из его продуктов; своё фото заменяет рисунок
+// своё фото заменяет фото из набора
 let assets=null;const ph=id=>{const a=D.photos.find(x=>x.id===id)?.a;return a&&/^[\w-]+$/.test(a)?'/_blob/'+a:''};
-const SH={potato:['c','#f6d678','#d9ac3c'],carrot:['o','#ff8a2a','#ffb36b'],onion:['g','#efdcf2'],tomato:['w','#e5341f','#ff9a80'],cucumber:['o','#4e9b3a','#dcf2bf'],cabbage:['s','#b4db7a'],beet:['c','#c2185b','#86093a'],zucchini:['o','#5c9c3c','#f0f5cc'],pumpkin:['c','#ffa53b','#e27a10'],pepper:['s','#e8362a'],mushroom:['m'],greens:['l','#3f9a3f'],banana:['o','#f1cf58','#fff3c4'],apple:['w','#d93a35','#fff4da'],berries:['o','#4a57b8','#7f8be0'],broccoli:['l','#2f7f34'],chicken:['c','#e9ae62','#b97431'],turkey:['c','#e9ae62','#b97431'],beef:['c','#9a5038','#63291a'],pork:['c','#d08a66','#9c5436'],mince:['c','#9a5038','#63291a'],fish:['f','#fff4e2','#e5c79d'],salmon:['f','#ff9c78','#ffd0bd'],shrimp:['h'],egg:['e'],tuna:['c','#e0b097','#b37c60'],gfpasta:['t','#f8da80'],crisp:['b'],lfch:['s','#ffcb3d'],hardch:['s','#ffcb3d'],beans:['l','#8c2f39'],peas:['p','#74b83e']},GR={rice:'#fffdf2',buck:'#8a5a34',lentil:'#c9763a',millet:'#f3cf56',corngrits:'#f6c83d'},artC={};
-const BG=['#ffcf4a','#ff8f6b','#6fc79b','#84b6f2','#f59dbb','#b49df0'];
-const shape=(k,x,y,a,big=1)=>{const[t,c,d]=k,g=b=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a|0}) scale(${big})">${b}</g>`;return g({
-c:`<rect x="-10" y="-7" width="21" height="17" rx="5" fill="${d}"/><rect x="-11" y="-9" width="21" height="16" rx="5" fill="${c}"/>`,o:`<circle r="10" fill="${c}"/><circle r="7" fill="${d}"/><circle r="2.4" fill="${c}" opacity=".5"/>`,
-w:`<path d="M-13-3a13 13 0 0 0 26 0z" fill="${c}"/><path d="M-9-3a9 9 0 0 0 18 0z" fill="${d}"/>`,s:`<path d="M-14 3q8-11 15-3t13-3" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"/>`,g:`<path d="M-9 4a10 10 0 0 1 18 0" stroke="#c9a5d0" stroke-width="4.5" fill="none"/><path d="M-9 4a10 10 0 0 1 18 0" stroke="${c}" stroke-width="2.5" fill="none"/>`,
-l:`<path d="M-9 0q9-9 18 0-9 9-18 0z" fill="${c}"/>`,p:`<circle r="5" fill="${c}"/>`,m:`<path d="M-4 0h8l2 11h-12z" fill="#f4e6d3"/><path d="M-13 1a13 11 0 0 1 26 0z" fill="#b98a62"/><path d="M-8 1a8 6 0 0 1 16 0z" fill="#f4e6d3"/>`,
-f:`<path d="M-30-10q30-14 60 0v18q-30 13-60 0z" fill="${d}"/><path d="M-30-13q30-14 60 0v18q-30 13-60 0z" fill="${c}"/><path d="M-14-14l5 18M4-15l5 19" stroke="${d}" stroke-width="2"/>`,h:`<path d="M9-7a10 10 0 1 0-1 14" stroke="#ff8d6b" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M9-7a10 10 0 0 0-14-1" stroke="#ffc3ae" stroke-width="3" stroke-linecap="round" fill="none"/>`,
-e:`<ellipse rx="17" ry="13" fill="#fff" stroke="#e6e0d0"/><circle cx="1" r="7.5" fill="#ffb81c"/>`,t:`<rect x="-14" y="-5" width="28" height="11" rx="5" fill="#dcae45"/><rect x="-14" y="-6" width="28" height="10" rx="5" fill="${c}"/><ellipse cx="11" cy="-1" rx="2.6" ry="4" fill="#b98423"/>`,b:`<rect x="-20" y="-14" width="40" height="28" rx="5" fill="#e3b56a"/><path d="M-11-6h.1M0-6h.1M11-6h.1M-11 5h.1M0 5h.1M11 5h.1" stroke="#b98238" stroke-width="4" stroke-linecap="round"/>`}[t]||'')};
-const svgURI=o=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">${o}</svg>`);
-function pic(r){const own=ph(r.id);if(own)return own;const ids=r.ing.map(i=>i.id),key=r.n+ids;if(artC[key])return artC[key];
- let h=7;for(const c of r.n)h=(h*31+c.charCodeAt(0))>>>0;const rnd=()=>(h=(h*1664525+1013904223)>>>0)/2**32,bg=BG[(+r.id.slice(1)||h)%6]||BG[0],n=r.n.toLowerCase(),is=x=>x.test(n);
- const soup=is(/суп|борщ|щи/),smooth=is(/каша|пюре|йогурт/),cake=is(/драник|олад|сырник|блин/),om=is(/омлет/),fry=is(/яичниц/),pan=cake||om||fry||is(/жарен|рагу|тушён/),gr=ids.find(i=>GR[i]),grill=is(/грил/),cx=160,cy=100,R=60;
- let o=`<rect width="320" height="200" fill="${bg}"/><path d="M0 0h70L0 90zM320 200h-80l80-100z" fill="#fff" opacity=".28"/><ellipse cx="164" cy="110" rx="90" ry="88" opacity=".18"/>`;
- o+=grill?`<rect x="62" y="20" width="204" height="172" rx="22" opacity=".18"/><rect x="56" y="12" width="208" height="176" rx="22" fill="#33383d"/><rect x="68" y="24" width="184" height="152" rx="12" fill="#5a2418"/><path d="${[...Array(9)].map((_,i)=>`M${80+i*20} 26v148`).join('')}" stroke="#8d979e" stroke-width="6" stroke-linecap="round"/>`:pan?`<rect x="238" y="88" width="90" height="22" rx="10" fill="#33383d"/><circle cx="160" cy="100" r="86" fill="#33383d"/><circle cx="160" cy="100" r="76" fill="#4b5258"/>`:`<path d="M34 44v112M27 44v24q7 12 14 0V44" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M286 156V92q-10-26 0-48z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="160" cy="100" r="86" fill="#fff"/><circle cx="160" cy="100" r="70" fill="#eceff1"/>`;
- const at=(i,N,q=R)=>{const d=q*Math.sqrt((i+.5)/N),a=i*2.4+1;return[cx+d*Math.cos(a)+rnd()*5,cy+d*Math.sin(a)+rnd()*5]};
- if(grill){const m=ids.filter(i=>SH[i]&&!/potato|onion|cucumber/.test(i)&&!(i==='tomato'&&ids.includes('beef'))),q=m.length>1?[[100,62],[160,60],[220,62],[100,104],[160,102],[220,104],[100,146],[160,146],[220,146]]:[[118,68],[202,68],[118,134],[202,134]];q.forEach(([x,y],i)=>{const k=SH[m[i%m.length]],f=k[0]==='f',z=m.length>1?1.9:f?1.25:3.1;o+=shape(k,x,y,rnd()*24-12,z)+(m.length>1?'':`<path d="M${x-17} ${y-15}l8 26M${x-2} ${y-17}l8 28M${x+13} ${y-15}l7 24" stroke="#4a2412" stroke-width="5" stroke-linecap="round" opacity=".65"/>`)});return artC[key]=svgURI(o)}
- if(soup)o+=`<circle cx="160" cy="100" r="70" fill="${ids.includes('beet')?'#b01c3c':ids.includes('lentil')?'#dd8a35':'#f3cd6a'}"/><path d="M110 70a58 58 0 0 1 40-26" stroke="#fff" stroke-width="5" opacity=".45" stroke-linecap="round" fill="none"/>`;
- else if(smooth)o+=`<circle cx="160" cy="100" r="68" fill="${ids.includes('pumpkin')?'#ffb84f':ids.includes('potato')?'#fbe08b':'#fffaf0'}"/><path d="M118 104q12-38 44-36t40 32-32 36-34-26 28-22" stroke="#d9b25a" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>`;
- else if(om)o+=`<circle cx="160" cy="100" r="70" fill="#f0b429"/><circle cx="158" cy="98" r="66" fill="#ffd95a"/>`;
- else if(gr)for(let i=0;i<190;i++){const[x,y]=at(i,190,68);o+=`<ellipse cx="${x|0}" cy="${y|0}" rx="5.5" ry="${gr==='rice'?2.6:4}" fill="${GR[gr]}" stroke="#0002" transform="rotate(${rnd()*180|0} ${x|0} ${y|0})"/>`}
- if(cake)for(const[x,y]of[[128,72],[190,74],[118,126],[160,102],[202,122],[162,146]])o+=`<circle cx="${x+2}" cy="${y+4}" r="26" fill="#8d4f17"/><circle cx="${x}" cy="${y}" r="26" fill="#d98a32"/><circle cx="${x-2}" cy="${y-2}" r="19" fill="#eeb258"/><path d="M${x-9} ${y}l9-6M${x} ${y+7}l9-7" stroke="#c97a26" stroke-width="3" stroke-linecap="round"/>`;
- else if(fry)o+=`<path d="M104 90c0-34 40-44 66-34s48 20 46 50-32 42-58 40-54-22-54-56z" fill="#fff"/><circle cx="140" cy="94" r="17" fill="#ffb81c"/><circle cx="182" cy="106" r="17" fill="#ffb81c"/><path d="M130 90q4-8 10-8M172 102q4-8 10-8" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" fill="none"/>`;
- let k=ids.filter(i=>SH[i]&&!(om||fry||cake?/egg|onion|potato|banana|crisp/.test(i):smooth&&/potato|pumpkin/.test(i)));if(is(/пюре|олад|драник/))k=['greens'];
- const big=k.filter(i=>SH[i][0]==='f'),sm=k.filter(i=>SH[i][0]!=='f'),N=cake?5:gr&&!soup&&!smooth?15:smooth||om||fry?9:soup?17:28;
- if(sm.length)for(let i=0;i<N;i++){const[x,y]=at(i,N,fry?70:R);o+=shape(SH[sm[(i*7+(i/sm.length|0))%sm.length]],x,y,rnd()*360,sm.length&&N>20?1.15:1)}
- if(big.length){o+=soup?[[135,84],[186,112],[142,130]].map(([x,y])=>shape(SH[big[0]],x,y,rnd()*60,.6)).join(''):shape(SH[big[0]],158,84,-14,1.45)+shape(SH[big[0]],168,122,-8,1.35)}
- if(!is(/каша|йогурт/))for(let i=0;i<6;i++){const[x,y]=at(i,6,56);o+=shape(['l','#3f9a3f'],x,y,rnd()*360,.6)}
- return artC[key]=svgURI(o)}
+// фото похожих блюд: автор, лицензия, ссылка на неё, источник. Снимки обрезаны под карточку
+const CR={"x1":["Alesia Kozik","Pexels License","https://www.pexels.com/license/","https://www.pexels.com/photo/cooked-mushrooms-on-white-ceramic-plate-6629120/"],
+"x2":["Larry Jacobsen","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/","https://www.flickr.com/photos/75218757@N00/4445845674"],
+"x3":["Shivangisj","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Kheer_with_condensed_milk..JPG"],
+"x4":["Martin van Baal","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Reibekuchen_mit_Apfelmus.jpg"],
+"x5":["Gadini","Pixabay Content License","https://pixabay.com/service/license-summary/","https://pixabay.com/photos/codfish-cod-to-the-lagareiro-food-815458/"],
+"x6":["Marshall Astor","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Flickr_lifeontheedge_3672951574--Home_fried_potatoes.jpg"],
+"x7":["Ji-Elle","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Urazmat-Plov.jpg"],
+"x8":["liz west","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Borscht_served.jpg"],
+"x9":["scubadive67","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/","https://www.flickr.com/photos/71217725@N00/2670418"],
+"x10":["The Marmot","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/","https://www.flickr.com/photos/38142119@N00/22122316008/"],
+"x11":["Texasfoodgawker","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Original_Mac_n_Cheese_.jpg"],
+"x12":["zwodra","Pixabay Content License","https://pixabay.com/service/license-summary/","https://pixabay.com/photos/parsley-pasta-penne-penne-pasta-4876518/"],
+"x13":["Edsel L","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0/","https://www.flickr.com/photos/27119975@N00/10392748964"],
+"x14":["Renee Comet (photographer)","Public domain","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:MashedPotatoes.jpg"],
+"x15":["cyclonebill","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Salade_ni%C3%A7oise_(7545098258).jpg"],
+"x16":["cheeseslave","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/","https://www.flickr.com/photos/19359283@N00/5960000060"],
+"x17":["Kim Siever","CC0 1.0","https://creativecommons.org/publicdomain/zero/1.0/","https://www.flickr.com/photos/57873306@N00/51667670547"],
+"x18":["ISO Republic","CC0 1.0","https://creativecommons.org/publicdomain/zero/1.0/","https://isorepublic.com/photo/fried-eggs-pan"],
+"x19":["dnm","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Fruktsallad_(Fruit_salad).jpg"],
+"x20":["ArsAdAstra","Pixabay Content License","https://pixabay.com/service/license-summary/","https://pixabay.com/photos/pancakes-banana-breakfast-food-1931089/"],
+"x21":["ChingHua Chung","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Tainan_Shrimp_Rice_20140111.jpg"],
+"x22":["LisaW123","CC BY 2.0","https://creativecommons.org/licenses/by/2.0/","https://www.flickr.com/photos/32389209@N05/5923330134"],
+"x23":["A Healthier Michigan","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Irish_Beef_Stew_%2834046928633%29.jpg"],
+"x24":["o.tacke","CC0 1.0","https://creativecommons.org/publicdomain/zero/1.0/","https://www.flickr.com/photos/89882948@N05/50715514932"],
+"x25":["автор не указан","CC0 1.0","https://creativecommons.org/publicdomain/zero/1.0/","https://www.rawpixel.com/image/5926638/photo-image-public-domain-plant-food"],
+"x26":["JIP","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Finnish_salmon_soup.jpg"],
+"x27":["Jon Sullivan","Public domain","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:Chicken_grilling.jpg"],
+"x28":["RitaE","Pixabay Content License","https://pixabay.com/service/license-summary/","https://pixabay.com/photos/white-cabbage-salad-herb-food-1393859/"],
+"x29":["Jen Arrr","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Thai_Beef_Salad_(8476361911).jpg"],
+"x30":["автор не указан","CC0 1.0","https://creativecommons.org/publicdomain/zero/1.0/","https://www.rawpixel.com/image/5948668/free-public-domain-cc0-photo"],
+"x31":["chooyutshing","Public Domain Mark 1.0","https://creativecommons.org/publicdomain/mark/1.0/","https://www.flickr.com/photos/25802865@N08/54629497276"],
+"x32":["Piersey","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/","https://www.flickr.com/photos/201676878@N03/54658344274"]};
+const stock=r=>CR[r.id]?r.id:CR[r.o]?r.o:'',pic=r=>ph(r.id)||(stock(r)?`photos/${stock(r)}.jpg`:'');
+const credit=r=>{const k=!ph(r.id)&&stock(r);if(!k)return'';const[a,l,u,p]=CR[k];return`<p class="mut">На фото похожее блюдо, у тебя подача и состав могут отличаться. Фото: <a href="${esc(p)}">${esc(a)}</a>, <a href="${esc(u)}">${esc(l)}</a>, обрезано.</p>`};
 const dur=m=>m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':''),steps=r=>String(r.s||'').split('\n').map(x=>x.trim().replace(/^\d+[.)]\s+/,'')).filter(Boolean);
-const card=(r,mine,ex='',sub='')=>`<details class="r"><summary><img class="pic" loading="lazy" alt="" src="${pic(r)}"><h3>${esc(r.n)}</h3>${vb(r.ing)}${r.m||sub?`<span style="flex-basis:100%">${[r.m&&`<span class="mut">Около ${dur(r.m)}</span>`,sub].filter(Boolean).join('<br>')}</span>`:''}</summary>${ex}<p class="mut">Порций: ${esc(r.p)}</p><h4>Продукты</h4><ul>${r.ing.map(i=>`<li>${line(i)}${lvl(ip(i))?` <span class="mut">(${lvl(ip(i))===1?'проверь этикетку':'не подходит'})</span>`:''}</li>`).join('')}</ul>${steps(r).length?`<h4>Как готовить</h4><ol>${steps(r).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${r.k?`<p class="tip"><b>Совет.</b> ${esc(r.k)}</p>`:''}<div class="row"><button data-act="eat" data-id="${esc(r.id)}">Съел, в дневник</button>${assets?`<button data-act="photo" data-id="${esc(r.id)}">${ph(r.id)?'Сменить фото':'Своё фото'}</button>${ph(r.id)?`<button data-act="nophoto" data-id="${esc(r.id)}">Убрать фото</button>`:''}`:''}${mine?`<button data-act="editr" data-id="${esc(r.id)}">Изменить</button><button data-act="delr" data-id="${esc(r.id)}">Удалить</button>`:`<button data-act="copyr" data-id="${esc(r.id)}">Скопировать к себе</button>`}</div></details>`;
+const card=(r,mine,ex='',sub='')=>`<details class="r"><summary>${pic(r)?`<img class="pic" loading="lazy" decoding="async" alt="" src="${esc(pic(r))}">`:'<span class="pic none"></span>'}<h3>${esc(r.n)}</h3>${vb(r.ing)}${r.m||sub?`<span style="flex-basis:100%">${[r.m&&`<span class="mut">Около ${dur(r.m)}</span>`,sub].filter(Boolean).join('<br>')}</span>`:''}</summary>${ex}<p class="mut">Порций: ${esc(r.p)}</p><h4>Продукты</h4><ul>${r.ing.map(i=>`<li>${line(i)}${lvl(ip(i))?` <span class="mut">(${lvl(ip(i))===1?'проверь этикетку':'не подходит'})</span>`:''}</li>`).join('')}</ul>${steps(r).length?`<h4>Как готовить</h4><ol>${steps(r).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${r.k?`<p class="tip"><b>Совет.</b> ${esc(r.k)}</p>`:''}${credit(r)}<div class="row"><button data-act="eat" data-id="${esc(r.id)}">Съел, в дневник</button>${assets?`<button data-act="photo" data-id="${esc(r.id)}">${ph(r.id)?'Сменить фото':'Своё фото'}</button>${ph(r.id)?`<button data-act="nophoto" data-id="${esc(r.id)}">Убрать фото</button>`:''}`:''}${mine?`<button data-act="editr" data-id="${esc(r.id)}">Изменить</button><button data-act="delr" data-id="${esc(r.id)}">Удалить</button>`:`<button data-act="copyr" data-id="${esc(r.id)}">Скопировать к себе</button>`}</div></details>`;
 function rRecipes(){rMatch();$('rcount').textContent=READY.length;const op=[...document.querySelectorAll('.r[open] [data-act=eat]')].map(b=>b.dataset.id);
  $('rlist').innerHTML=D.recipes.map(r=>card(r,1)).join('')||'<p>Здесь будут твои рецепты. Нажми «Новый рецепт» или выбери продукты в первом разделе.</p>';$('ready').innerHTML=READY.map(r=>card(r)).join('');
  document.querySelectorAll('.r [data-act=eat]').forEach(b=>{if(op.includes(b.dataset.id))b.closest('.r').open=true})}
@@ -387,7 +388,7 @@ const A={
  cook(){tab('recipes',1);scrollTo(0,0)},newc(){S.rd=newR(cart().filter(x=>P(x.id)).map(x=>toIng(x.id)));rRform();showForm('rform','rn')},
  newr(){S.rd??=newR([]);rRform();showForm('rform','rn')},closer(){S.rd=null;rRform()},
  editr(b){S.rd=JSON.parse(JSON.stringify(rec(b.id)));rRform();showForm('rform','rn')},delr(b){drop('recipes',rec(b.id))},
- async copyr(b){if(await save('recipes',{...snap(rec(b.id)),id:uid()}))toast('Скопировано в твои рецепты')},
+ async copyr(b){if(await save('recipes',{...snap(rec(b.id)),id:uid(),o:b.id}))toast('Скопировано в твои рецепты')},
  eat(b){S.dd.foods.push(food(rec(b.id)));tab('diary',1);rDbits();scrollTo(0,0)},
  addi(b){if(!S.rd.ing.some(i=>i.id===b.id))S.rd.ing.push(toIng(b.id));$('ri').value='';$('rsug').innerHTML='';rIngs();$('ri').focus()},
  ingx(b){S.rd.ing.splice(b.x,1);rIngs()},swap(b){S.rd.ing[b.x].id=b.id;rIngs()},
