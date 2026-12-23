@@ -1,5 +1,5 @@
-{"name":"Моя еда без лишнего","short_name":"Моя еда","lang":"ru","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#0f7a3a","theme_color":"#0f7a3a","icons":[
-{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},
-{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{"name":"Моя еда без лишнего","short_name":"Моя еда","lang":"ru","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#0a1a14","theme_color":"#0a1a14","icons":[
+{"src":"icons/tarelka-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+{"src":"icons/tarelka-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+{"src":"icons/tarelka-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},
+{"src":"icons/tarelka-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
