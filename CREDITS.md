@@ -34,3 +34,11 @@
 - `photos/x30.jpg`: [автор не указан](https://www.rawpixel.com/image/5948668/free-public-domain-cc0-photo), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - `photos/x31.jpg`: [chooyutshing](https://www.flickr.com/photos/25802865@N08/54629497276), [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/)
 - `photos/x32.jpg`: [Piersey](https://www.flickr.com/photos/201676878@N03/54658344274), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- `photos/x33.jpg`: [Polina Tankilevitch](https://www.pexels.com/photo/bowl-of-oatmeal-with-fresh-fruits-4725737/), [Pexels License](https://www.pexels.com/license/)
+- `photos/x34.jpg`: [Piriyonel Piri](https://www.pexels.com/photo/close-up-of-a-tuna-salad-5950514/), [Pexels License](https://www.pexels.com/license/)
+- `photos/x35.jpg`: [kaboompics](https://www.pexels.com/photo/close-up-photo-of-sliced-banana-on-a-toast-6659698/), [Pexels License](https://www.pexels.com/license/)
+- `photos/x36.jpg`: [Lloyd Mitchel Guanzon](https://www.pexels.com/photo/close-up-photo-of-egg-and-cheese-omelette-12310569/), [Pexels License](https://www.pexels.com/license/)
+- `photos/x37.jpg`: [ROMAN ODINTSOV](https://www.pexels.com/photo/rice-toppings-and-french-fries-on-the-table-5836771/), [Pexels License](https://www.pexels.com/license/)
+- `photos/x38.jpg`: [Saveurs Secretes](https://www.pexels.com/photo/fish-with-rice-10050659/), [Pexels License](https://www.pexels.com/license/)
+
+Шрифт Golos Text: лицензия OFL 1.1, текст в `fonts/LICENSE.txt`.
