@@ -96,4 +96,12 @@
 - `photos/x92.jpg`: [Marcelo Verfe](https://www.pexels.com/photo/paella-served-in-wok-16743489/), [Pexels License](https://www.pexels.com/license/)
 - `photos/x93.jpg`: [Lalada](https://www.pexels.com/photo/roasted-shashliks-on-a-white-plate-20258772/), [Pexels License](https://www.pexels.com/license/)
 
-Шрифт Golos Text: лицензия OFL 1.1, текст в `fonts/LICENSE.txt`.
+Фото в шапках разделов:
+
+- `photos/hero/products.jpg`: [Eva Bronzini](https://www.pexels.com/photo/overhead-shot-of-ingredients-on-a-black-surface-5501019/), [Pexels License](https://www.pexels.com/license/)
+- `photos/hero/recipes.jpg`: [Valeria Boltneva](https://www.pexels.com/photo/selective-focus-photography-of-cooked-food-1639561/), [Pexels License](https://www.pexels.com/license/)
+- `photos/hero/menu.jpg`: [cottonbro studio](https://www.pexels.com/photo/a-table-setting-in-a-candle-lit-room-6715103/), [Pexels License](https://www.pexels.com/license/)
+- `photos/hero/diary.jpg`: [Muhtelifane](https://www.pexels.com/photo/cozy-tea-and-journal-scene-in-soft-light-29091951/), [Pexels License](https://www.pexels.com/license/)
+- `photos/hero/profile.jpg`: [Vladimir Gladkov](https://www.pexels.com/photo/olive-oil-in-a-glass-bottle-6213754/), [Pexels License](https://www.pexels.com/license/)
+
+Шрифты Golos Text и Playfair: лицензия OFL 1.1, текст в `fonts/LICENSE.txt`.
